@@ -9,6 +9,9 @@ About.jsx                         - 关于页
 DesignSystem.jsx                  - 设计系统展示页，含微拟物设计区块
 LandingPage.jsx                   - Bellybook 落地页，组合所有 Section 组件
 TestPage.jsx                      - 测试页
+Chat.jsx                          - AI Chat 主页面，四栏布局（导航栏/会话列表/聊天区域/文件夹树侧边栏），支持文件夹选择和文件预览
+Extensions.jsx                    - 扩展管理页，Skills + MCP Servers 标签页
+Settings.jsx                      - 设置页，API Providers 管理 + 应用配置
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 **一切设计来自设计系统**：使用 layout/landing 组件和 CSS 变量颜色

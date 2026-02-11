@@ -1,5 +1,6 @@
 /**
- * [INPUT]: 依赖 react-router-dom 的 BrowserRouter/Routes/Route，依赖 framer-motion 的 MotionConfig，依赖 pages/ 的所有页面
+ * [INPUT]: 依赖 react-router-dom 的 BrowserRouter/Routes/Route，依赖 framer-motion 的 MotionConfig，
+ *         依赖 pages/ 的 Chat/Extensions/Settings/DesignSystem/LandingPage 等页面
  * [OUTPUT]: 对外提供 App 根组件，配置路由系统 + Apple 级动画可访问性支持
  * [POS]: src/ 的根组件，路由配置入口，被 main.jsx 消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -17,6 +18,9 @@ import { Changelog } from '@/pages/Changelog'
 import { Features } from '@/pages/Features'
 import { Articles } from '@/pages/Articles'
 import { Articles2 } from '@/pages/Articles2'
+import { Chat } from '@/pages/Chat'
+import { Extensions } from '@/pages/Extensions'
+import { Settings } from '@/pages/Settings'
 
 function App() {
   return (
@@ -33,6 +37,9 @@ function App() {
           <Route path="/articles" element={<Articles />} />
           <Route path="/articles2" element={<Articles2 />} />
           <Route path="/test" element={<TestPage />} />
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/extensions" element={<Extensions />} />
+          <Route path="/settings" element={<Settings />} />
         </Routes>
       </BrowserRouter>
     </MotionConfig>

@@ -22,7 +22,7 @@ export function Footer() {
               <span className="font-bold text-xl">Bellybook</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              设计系统驱动的现代化前端应用模板。
+              美食护照 · 记录每一餐的美好
             </p>
           </div>
 
