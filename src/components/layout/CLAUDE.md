@@ -7,6 +7,7 @@ L2 模块地图
 Header.jsx                        - 顶部导航栏，Logo + 导航菜单 + CTA
 Hero.jsx                          - 首屏英雄区，标题 + 描述 + CTA + 技术栈展示
 Footer.jsx                        - 底部页脚，品牌 + 链接 + 社媒图标
+ConnectionStatus.jsx              - 连接状态指示器，检测 Claude API 连接状态并显示详情对话框
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 **一切设计来自设计系统**：使用 shadcn/ui 组件（button/card）和 CSS 变量颜色

@@ -9,6 +9,7 @@
 
 import { useState, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { ConnectionStatus } from '@/components/layout/ConnectionStatus'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { fadeInUp, pageTransition } from '@/lib/motion'
@@ -408,13 +409,7 @@ function SessionList() {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 shadow-[inset_0_-1px_0_0_rgba(0,0,0,0.03)] dark:shadow-[inset_0_-1px_0_0_rgba(255,255,255,0.03)]">
         <h2 className="text-base font-semibold">Chats</h2>
-        <div className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span>Connected</span>
-        </div>
+        <ConnectionStatus />
       </div>
 
       {/* Search & Import */}

@@ -37,3 +37,6 @@ dist-ssr
 .env.*.local
 
 .mcp.json
+
+# Next.js dev build output
+dev/
