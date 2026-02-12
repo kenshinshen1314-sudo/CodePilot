@@ -478,12 +478,73 @@ function ProviderCard({ provider }) {
 }
 
 /* ========================================
+   子组件 - Auto-approve 确认对话框
+   ======================================== */
+
+function AutoApproveConfirmDialog({ open, onOpenChange, onConfirm, onCancel }) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[520px] p-0 overflow-hidden bg-background border-border">
+        <DialogHeader className="px-6 pt-6 pb-4">
+          <DialogTitle className="text-lg font-semibold">
+            Enable Auto-approve All Actions?
+          </DialogTitle>
+        </DialogHeader>
+
+        <div className="px-6 pb-6 space-y-4">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            This will bypass all permission checks. Claude will be able to execute any tool action without asking for your confirmation, including:
+          </p>
+
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li className="flex items-start gap-2">
+              <span className="text-foreground mt-0.5">•</span>
+              <span>Running arbitrary shell commands</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-foreground mt-0.5">•</span>
+              <span>Reading, writing, and deleting files</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-foreground mt-0.5">•</span>
+              <span>Making network requests</span>
+            </li>
+          </ul>
+
+          <p className="text-sm font-medium text-orange-500 leading-relaxed">
+            Only enable this if you fully trust the task at hand. This setting applies to all new chat sessions.
+          </p>
+        </div>
+
+        <DialogFooter className="px-6 py-4 border-t border-border/40 gap-3">
+          <Button
+            variant="outline"
+            onClick={onCancel}
+            className="h-10 px-6 flex-1"
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={onConfirm}
+            className="h-10 px-6 flex-1 bg-primary hover:bg-primary/90"
+          >
+            Enable Auto-approve
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/* ========================================
    主组件 - Settings 页面
    ======================================== */
 
 export function Settings() {
   const [editorMode, setEditorMode] = useState('visual')
   const [autoApprove, setAutoApprove] = useState(false)
+  const [autoApproveDialogOpen, setAutoApproveDialogOpen] = useState(false)
+  const [pendingAutoApprove, setPendingAutoApprove] = useState(false)
   const [hasChanges, setHasChanges] = useState(false)
 
   // 配置数据
@@ -646,12 +707,35 @@ export function Settings() {
                 <Switch
                   checked={autoApprove}
                   onCheckedChange={(checked) => {
-                    setAutoApprove(checked)
-                    setHasChanges(true)
+                    if (checked && !autoApprove) {
+                      // 尝试开启时，先打开确认对话框
+                      setPendingAutoApprove(true)
+                      setAutoApproveDialogOpen(true)
+                    } else if (!checked) {
+                      // 关闭开关时直接生效
+                      setAutoApprove(false)
+                      setHasChanges(true)
+                    }
                   }}
                 />
               </div>
             </section>
+
+            {/* Auto-approve 确认对话框 */}
+            <AutoApproveConfirmDialog
+              open={autoApproveDialogOpen}
+              onOpenChange={setAutoApproveDialogOpen}
+              onConfirm={() => {
+                setAutoApprove(true)
+                setHasChanges(true)
+                setPendingAutoApprove(false)
+                setAutoApproveDialogOpen(false)
+              }}
+              onCancel={() => {
+                setPendingAutoApprove(false)
+                setAutoApproveDialogOpen(false)
+              }}
+            />
 
             {/* Editor Mode Toggle */}
             <section className="mb-8">
